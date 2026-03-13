@@ -1,0 +1,29 @@
+[project]
+name = "line-bridge-for-claude-code"
+version = "1.0.0"
+description = "Bidirectional LINE integration for Claude Code"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "line-bot-sdk>=3.0",
+    "flask>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "flake8>=7.0",
+    "mypy>=1.8",
+]
+
+[tool.setuptools.packages.find]
+include = ["bot*"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
